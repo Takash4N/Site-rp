@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Tokyo Times - Darknet Terminal</title>
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.8em%22 font-size=%2290%22 font-family=%22Georgia, serif%22 font-weight=%22bold%22 font-style=%22italic%22 fill=%22red%22>T</text></svg>">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="darknet.css">
+</head>
+<body>
+
+    <div class="darknet-container">
+        
+        <div class="top-bar">
+            <span>SECURE_NODE: TOKYO_DEEP_04 // ACCESS: ROOT</span>
+            <a href="../index.html">[ Отключиться от сети ]</a>
+        </div>
+
+        <div class="warning-text">Внимание: Защищенный канал связи установлен. Все логи сессии шифруются.</div>
+
+        <div class="darknet-top-grid">
+            
+            <div class="panel-box">
+                <div class="archive-header-wrapper">
+                    <h4>Архив ордеров</h4>
+                    <button class="sort-price-btn" id="sortPriceBtn" onclick="togglePriceSort()">ЦЕНА ↕</button>
+                </div>
+                
+                <!-- 4 КНОПКИ ФИЛЬТРАЦИИ -->
+                <div class="registry-filters">
+                    <button class="filter-btn" onclick="filterPosters('students', this)">Студенты</button>
+                    <button class="filter-btn" onclick="filterPosters('free', this)">Свободные</button>
+                    <button class="filter-btn" onclick="filterPosters('aod', this)">А.О.Д</button>
+                    <button class="filter-btn" onclick="filterPosters('curses', this)">Проклятия</button>
+                </div>
+
+                <div class="posters-grid" id="postersContainer"></div>
+            </div>
+
+            <div class="panel-box">
+                <h4>Реестр субъектов</h4>
+                
+                <div class="table-scroll">
+                    <table class="bounty-table">
+                        <thead>
+                            <tr>
+                                <th onclick="sortTable(0)">Имя ↕</th>
+                                <th onclick="sortTable(1)">Награда (¥) ↕</th>
+                                <th onclick="sortTable(2)">Рейтинг ↕</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bountyTableBody"></tbody>
+                    </table>
+                </div>
+                
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="windowsContainer"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // База целей (добавлены цели с категорией 'curses')
+            const allTargets = [
+                { id: 1, img: "../images/targets/Pic4.jpg", category: "students", title: "Цель #01", name: "Агент Сибуя", catName: "Студенты", status: "ЛИКВИДАЦИЯ", bountyNum: 12000000, bounty: "¥12,000,000", tier: 7, desc: "Высокая степень опасности. Обнаружен в секторе Сибуя. Ликвидация или захват разрешены." },
+                { id: 2, img: "../images/targets/Pic5.jpg", category: "students", title: "Цель #02", name: "Агент Осака", catName: "Студенты", status: "ЛИКВИДАЦИЯ", bountyNum: 8500000, bounty: "¥8,500,000", tier: 9, desc: "Специализируется на пробое барьеров. Требуется поддержка группы зачистки." },
+                { id: 3, img: "../images/targets/Pic6.jpg", category: "free", title: "Цель #03", name: "Контрабандист", catName: "Свободные", status: "ЖИВЫМ ИЛИ МЁРТВЫМ", bountyNum: 3200000, bounty: "¥3,200,000", tier: 3, desc: "Контрабандист проклятых артефактов. Передвигается по линии метро." },
+                { id: 4, img: "../images/targets/Pic7.jpg", category: "curses", title: "Цель #04", name: "Акио (Король Фей)", catName: "Проклятия", status: "ТОЛЬКО МЁРТВЫМ", bountyNum: 650000000, bounty: "$ 650,000,000", tier: 10, desc: "Проклятие особого уровня. Главная угроза инцидента в Акихабаре." },
+                { id: 5, img: "../images/targets/Pic8.jpg", category: "curses", title: "Цель #05", name: "Палец Сукуны", catName: "Проклятия", status: "УНИЧТОЖИТЬ", bountyNum: 50000000, bounty: "¥50,000,000", tier: 10, desc: "Особый неразрушимый объект. Источник колоссальной проклятой энергии." },
+                { id: 6, img: "../images/targets/Pic9.jpg", category: "free", title: "Цель #06", name: "Дилер Софта", catName: "Свободные", status: "ЖИВЫМ ИЛИ МЁРТВЫМ", bountyNum: 900000, bounty: "¥900,000", tier: 2, desc: "Мелкий дилер нелегального софта. Не представляет особой угрозы." },
+                { id: 7, img: "../images/targets/Pic10.jpg", category: "aod", title: "Цель #07", name: "Оперативник А.О.Д", catName: "А.О.Д", status: "УНИЧТОЖИТЬ", bountyNum: 15000000, bounty: "¥15,000,000", tier: 10, desc: "Элитный оперативник Синдиката. Чрезвычайно опасен в ближнем бою." },
+                { id: 8, img: "../images/targets/Pic11.jpg", category: "aod", title: "Цель #08", name: "Лидер ячейки", catName: "А.О.Д", status: "УНИЧТОЖИТЬ", bountyNum: 11400000, bounty: "¥11,400,000", tier: 9, desc: "Лидер ячейки А.О.Д. Организатор кибератак на корпоративные шлюзы." }
+            ];
+
+            const postersContainer = document.getElementById('postersContainer');
+            let currentCategory = 'all';
+            let priceSortState = 0;
+
+            function renderPosters(category) {
+                if (!postersContainer) return;
+                postersContainer.innerHTML = '';
+
+                let filtered = category === 'all' 
+                    ? [...allTargets] 
+                    : allTargets.filter(t => t.category === category);
+
+                if (priceSortState === 1) {
+                    filtered.sort((a, b) => b.bountyNum - a.bountyNum);
+                } else if (priceSortState === 2) {
+                    filtered.sort((a, b) => a.bountyNum - b.bountyNum);
+                }
+
+                filtered.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'poster-card';
+                    
+                    card.innerHTML = `
+                        <img src="${item.img}" alt="${item.title}" onerror="this.src='../images/news/Pic1.jpg'">
+                        <div class="poster-title">${item.title}</div>
+                    `;
+
+                    card.addEventListener('click', () => {
+                        createHybridWindow(item);
+                    });
+
+                    postersContainer.appendChild(card);
+                });
+            }
+
+            window.filterPosters = function(category, btn) {
+                if (currentCategory === category) {
+                    currentCategory = 'all';
+                    btn.classList.remove('active');
+                    renderPosters('all');
+                } else {
+                    currentCategory = category;
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderPosters(category);
+                }
+            };
+
+            window.togglePriceSort = function() {
+                const btn = document.getElementById('sortPriceBtn');
+                priceSortState = (priceSortState + 1) % 3;
+
+                btn.className = 'sort-price-btn';
+                if (priceSortState === 1) {
+                    btn.classList.add('asc');
+                    btn.textContent = 'ЦЕНА: ДОРОГИЕ ↕';
+                } else if (priceSortState === 2) {
+                    btn.classList.add('desc');
+                    btn.textContent = 'ЦЕНА: ДЕШЕВЫЕ ↕';
+                } else {
+                    btn.textContent = 'ЦЕНА ↕';
+                }
+
+                renderPosters(currentCategory);
+            };
+
+            renderPosters('all');
+
+            let zIndexCounter = 100001;
+
+            function createHybridWindow(item) {
+                const container = document.getElementById('windowsContainer');
+                
+                const win = document.createElement('div');
+                win.className = 'floating-window';
+                win.style.zIndex = zIndexCounter++;
+
+                win.innerHTML = `
+                    <div class="window-header" id="winHeader">
+                        <span>ДОСЬЕ // ${item.title}</span>
+                        <button class="window-close" style="font-size: 20px; font-weight: bold; color: #ff5555;">&times;</button>
+                    </div>
+                    
+                    <div class="hybrid-container">
+                        <div class="hybrid-img-box">
+                            <img src="${item.img}" alt="${item.title}" onerror="this.src='../images/news/Pic1.jpg'">
+                        </div>
+                        
+                        <div class="hybrid-info">
+                            <div class="hybrid-box">
+                                <div class="hybrid-name">${item.name}</div>
+                                <div class="hybrid-status">СТАТУС: ${item.status}</div>
+                                <div class="hybrid-desc">${item.desc}</div>
+                                
+                                <div class="hybrid-stats">
+                                    <div class="hybrid-stat-row"><span>УРОВЕНЬ УГРОЗЫ</span> <span>TIER ${item.tier}</span></div>
+                                    <div class="hybrid-bar-bg"><div class="hybrid-bar-fill red"></div></div>
+                                    
+                                    <div class="hybrid-stat-row"><span>ИЗУЧЕННОСТЬ СУБЪЕКТА</span> <span>${item.tier * 9}%</span></div>
+                                    <div class="hybrid-bar-bg"><div class="hybrid-bar-fill green"></div></div>
+                                </div>
+                            </div>
+
+                            <div class="hybrid-split">
+                                <div class="hybrid-box hybrid-condition">${item.status}</div>
+                                <div class="hybrid-box hybrid-price">${item.bounty}</div>
+                            </div>
+
+                            <div class="hybrid-actions">
+                                <button class="hybrid-btn btn-logs" onclick="alert('СИСТЕМНАЯ ОШИБКА 403:\\nУ вас нет прав уровня S для просмотра боевых логов данного субъекта.')">Загрузить логи боя</button>
+                                <button class="hybrid-btn btn-trace" onclick="window.open('https://t.me/c/1854472017/194', '_blank')">Отследить сигнал</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(win);
+
+                win.querySelector('.window-close').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    win.remove();
+                });
+
+                win.addEventListener('mousedown', () => {
+                    win.style.zIndex = zIndexCounter++;
+                });
+
+                const header = win.querySelector('#winHeader');
+                let isDragging = false;
+                let startX, startY, initialLeft, initialTop;
+
+                header.addEventListener('mousedown', (e) => {
+                    isDragging = true;
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    
+                    const rect = win.getBoundingClientRect();
+                    win.style.transform = 'none';
+                    win.style.left = `${rect.left}px`;
+                    win.style.top = `${rect.top}px`;
+
+                    initialLeft = rect.left;
+                    initialTop = rect.top;
+                    win.style.zIndex = zIndexCounter++;
+                    e.preventDefault();
+                });
+
+                document.addEventListener('mousemove', (e) => {
+                    if (!isDragging) return;
+                    const dx = e.clientX - startX;
+                    const dy = e.clientY - startY;
+                    win.style.left = `${initialLeft + dx}px`;
+                    win.style.top = `${initialTop + dy}px`;
+                });
+
+                document.addEventListener('mouseup', () => {
+                    isDragging = false;
+                });
+            }
+
+            const targets = [
+                { name: "Агент Сибуя", bounty: 12000000, tier: 7, cat: "Студенты" },
+                { name: "Агент Осака", bounty: 8500000, tier: 9, cat: "Студенты" },
+                { name: "Контрабандист", bounty: 3200000, tier: 3, cat: "Свободные" },
+                { name: "Акио (Король Фей)", bounty: 650000000, tier: 10, cat: "Проклятия" },
+                { name: "Палец Сукуны", bounty: 50000000, tier: 10, cat: "Проклятия" },
+                { name: "Оперативник А.О.Д", bounty: 15000000, tier: 10, cat: "А.О.Д" }
+            ];
+
+            const tbody = document.getElementById('bountyTableBody');
+            if (tbody) {
+                function renderTable(data) {
+                    tbody.innerHTML = '';
+                    data.forEach(item => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td><strong>${item.name}</strong><br><span style="color: #c0392b; font-size: 11px;">(${item.cat})</span></td>
+                            <td style="font-weight: bold;">¥${item.bounty.toLocaleString()}</td>
+                            <td style="color: #aaa;">Tier ${item.tier}</td>
+                        `;
+                        tr.addEventListener('click', () => {
+                            const matchedTarget = allTargets.find(t => t.name.toLowerCase() === item.name.toLowerCase()) || allTargets[0];
+                            createHybridWindow(matchedTarget);
+                        });
+                        tbody.appendChild(tr);
+                    });
+                }
+
+                renderTable(targets);
+
+                let sortDirections = [false, false, false];
+
+                window.sortTable = function(columnIndex) {
+                    sortDirections[columnIndex] = !sortDirections[columnIndex];
+                    const dir = sortDirections[columnIndex] ? 1 : -1;
+
+                    targets.sort((a, b) => {
+                        if (columnIndex === 0) {
+                            return a.name.localeCompare(b.name) * dir;
+                        } else if (columnIndex === 1) {
+                            return (a.bounty - b.bounty) * dir;
+                        } else if (columnIndex === 2) {
+                            return (a.tier - b.tier) * dir;
+                        }
+                    });
+
+                    renderTable(targets);
+                };
+            }
+        });
+    </script>
+</body>
+</html>

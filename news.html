@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости - The Tokyo Times</title>
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.8em%22 font-size=%2290%22 font-family=%22Georgia, serif%22 font-weight=%22bold%22 font-style=%22italic%22 fill=%22black%22>T</text></svg>">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="newspaper-container">
+        
+        <header class="masthead">
+            <div class="masthead-top">
+                <span class="date">Четверг, 18 июня 2020 г.</span>
+                
+                <div class="masthead-weather" id="headerWeather">
+                    <span id="tokyo-temp">Токио: ... ☁️</span> &nbsp;|&nbsp; <span id="live-time">--:--</span>
+                </div>
+
+                <span class="edition">Токийский выпуск</span>
+            </div>
+            <h1 class="site-title">The Tokyo Times</h1>
+            
+            <nav class="top-nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="news.html" class="nav-link active">Новости</a>
+                <a href="rating.html" class="nav-link">Аналитика</a>
+            </nav>
+        </header>
+
+        <div class="news-ticker">
+            <div class="ticker-content">
+                <strong>СВОДКА:</strong> Внимание всем оперативным подразделениями &nbsp;&nbsp;&bull;&nbsp;&nbsp; 
+                <strong>СВОДКА:</strong> Режим повышенной готовности сохранен
+            </div>
+        </div>
+
+        <main class="newspaper-grid">
+            <section class="main-story full-width">
+                <h2 class="headline">Новейшие сводки происшествий</h2>
+                <div class="author-line">Архивный отдел <span class="hanko">印</span></div>
+                
+                <div class="cards-grid">
+                    
+                    <div class="news-card">
+                        <h3 class="card-title">Падение барьера в Синдзюку</h3>
+                        <div class="card-meta">17 Июня 2020 | Код: Красный</div>
+                        
+                        <img src="images/targets/Pic7.jpg" alt="Падение барьера" class="card-thumb">
+
+                        <div class="hidden-article-content">
+                            <p>Вчера вечером в районе Синдзюку был зафиксирован беспрецедентный пробой защитного барьера. Очевидцы сообщают о странных звуках и резком падении температуры. Оперативные группы уже работают на месте. По предварительным данным, причиной стало столкновение двух субъектов класса А.</p>
+                            <p>Гражданскому населению рекомендуется избегать 3-го и 4-го секторов до официального снятия оцепления.</p>
+                        </div>
+                    </div>
+
+                    <div class="news-card">
+                        <h3 class="card-title">Рейд на склад проклятых артефактов</h3>
+                        <div class="card-meta">15 Июня 2020 | Отчет об операции</div>
+                        
+                        <img src="images/news/Pic1.jpg" alt="Рейд на склад" class="card-thumb">
+
+                        <div class="hidden-article-content">
+                            <p>Успешно завершена операция по захвату незаконного склада в порту. Изъято более двадцати объектов, классифицируемых как опасные. Это самая крупная партия контрабанды за последние пять лет.</p>
+                            <p>Специалисты по сдерживанию подтвердили, что утечки остаточной энергии не произошло. Задержаны трое подозреваемых, связанных с черным рынком.</p>
+                        </div>
+                    </div>
+
+                    <div class="news-card">
+                        <h3 class="card-title">Загадочные исчезновения в метро</h3>
+                        <div class="card-meta">12 Июня 2020 | Ведется расследование</div>
+                        
+                        <img src="images/news/Pic2.jpg" alt="Исчезновения в метро" class="card-thumb">
+
+                        <div class="hidden-article-content">
+                            <p>За последнюю неделю на линии Маруноути без вести пропали четыре человека. Все инциденты произошли в период между 2:00 и 4:00 часами утра. Камеры наблюдения зафиксировали странные помехи за минуту до исчезновения.</p>
+                            <p>Аналитический отдел предполагает формирование локальной территории. Введены ночные патрули.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card">
+                        <h3 class="card-title">Новые директивы от руководства</h3>
+                        <div class="card-meta">10 Июня 2020 | Внутренний приказ</div>
+                        
+                        <img src="images/news/Pic3.jpg" alt="Новые директивы" class="card-thumb">
+
+                        <div class="hidden-article-content">
+                            <p>В связи с участившимися аномалиями, руководство выпустило новую директиву. Отныне все патрули в красных зонах должны состоять минимум из двух оперативников. Одиночные вылазки строго запрещены без специального допуска уровня S.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p class="copyright">&copy; 2020 The Tokyo Times. Все права защищены.</p>
+        </footer>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ НОВОСТЕЙ -->
+    <div class="modal-overlay" id="newsModal">
+        <div class="modal-content-box">
+            <span class="close-modal-btn" id="closeModal">&times;</span>
+
+            <h2 id="modal-title">Заголовок</h2>
+            <div id="modal-meta">Дата и инфо</div>
+            
+            <div id="modal-img-container" style="margin: 15px 0; width: 100%; text-align: center;"></div>
+
+            <div id="modal-text">Текст статьи...</div>
+        </div>
+    </div>
+
+    <script src="js/widgets.js"></script>
+
+    <!-- СКРИПТ ДЛЯ ОТКРЫТИЯ КАРТОЧЕК НОВОСТЕЙ И АВТО-ОТКРЫТИЯ ПО ССЫЛКЕ -->
+    <script>
+        const cards = document.querySelectorAll('.news-card');
+        const modal = document.getElementById('newsModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMeta = document.getElementById('modal-meta');
+        const modalImgContainer = document.getElementById('modal-img-container');
+        const modalText = document.getElementById('modal-text');
+
+        function openCardModal(card) {
+            modalTitle.textContent = card.querySelector('.card-title').textContent;
+            modalMeta.textContent = card.querySelector('.card-meta').textContent;
+            modalText.innerHTML = card.querySelector('.hidden-article-content').innerHTML;
+            
+            const thumb = card.querySelector('.card-thumb');
+            modalImgContainer.innerHTML = '';
+            if (thumb) {
+                const imgClone = document.createElement('img');
+                imgClone.src = thumb.src;
+                imgClone.style.width = '100%';
+                imgClone.style.height = 'auto';
+                imgClone.style.display = 'block';
+                imgClone.style.border = '1px solid #121212';
+                modalImgContainer.appendChild(imgClone);
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        cards.forEach((card, index) => {
+            card.addEventListener('click', () => {
+                openCardModal(card);
+            });
+        });
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto'; 
+        }
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const articleIndex = urlParams.get('article');
+            if (articleIndex) {
+                let cardIdx = parseInt(articleIndex) - 1;
+                if (cards[cardIdx]) {
+                    setTimeout(() => { openCardModal(cards[cardIdx]); }, 200);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

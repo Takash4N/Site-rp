@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аналитика - The Tokyo Times</title>
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.8em%22 font-size=%2290%22 font-family=%22Georgia, serif%22 font-weight=%22bold%22 font-style=%22italic%22 fill=%22black%22>T</text></svg>">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="newspaper-container">
+        
+        <header class="masthead">
+            <div class="masthead-top">
+                <span class="date">Четверг, 18 июня 2020 г.</span>
+                
+                <div class="masthead-weather" id="headerWeather">
+                    <span id="tokyo-temp">Токио: ... ☁️</span> &nbsp;|&nbsp; <span id="live-time">--:--</span>
+                </div>
+
+                <span class="edition">Токийский выпуск</span>
+            </div>
+            <h1 class="site-title">The Tokyo Times</h1>
+            
+            <nav class="top-nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="news.html" class="nav-link">Новости</a>
+                <a href="rating.html" class="nav-link active">Аналитика</a>
+            </nav>
+        </header>
+
+        <div class="news-ticker">
+            <div class="ticker-content">
+                <strong>СРОЧНО:</strong> В районе Сибуя зафиксирован нетипичный всплеск энергии &nbsp;&nbsp;&bull;&nbsp;&nbsp; 
+                <strong>ОБНОВЛЕНИЕ:</strong> Дозор сообщает о повышении наград в водах Нового Мира 
+            </div>
+        </div>
+
+        <main class="newspaper-grid">
+            <section class="main-story full-width">
+                <h2 class="headline">Мета-отчет: Баланс сил в современных реалиях</h2>
+                <div class="author-line">Автор: Отдел аналитики <span class="hanko">印</span> &nbsp;|&nbsp; Секретный допуск</div>
+                
+                <p class="article-text">
+                    Наш ежемесячный аналитический срез баланса. В текущей мете наблюдается смещение фокуса с грубой силы на сложные многоходовые комбинации. Мы проанализировали сотни отчетов о столкновениях. Рейтинг составляется на основе глубокого анализа боевого потенциала, запасов энергии и общего влияния на расстановку сил в регионе.
+                </p>
+
+                <!-- Обертка таблицы (стили для нее обновлены в CSS) -->
+                <div class="rating-table-wrapper">
+                    <table class="rating-table">
+                        <thead>
+                            <tr>
+                                <th>Класс угрозы</th>
+                                <th>Объект / Субъект</th>
+                                <th>Аналитическое заключение</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="tier-s">
+                                <td class="tier-label">S</td>
+                                <td><span class="character-name">Аномалия "Особого уровня"</span></td>
+                                <td class="character-desc">Способность в одиночку дестабилизировать геополитическую обстановку страны. Контакт без предварительной подготовки категорически запрещен.</td>
+                            </tr>
+                            <tr>
+                                <td class="tier-label">A</td>
+                                <td><span class="character-name">Опытный оперативник (1-й ранг)</span></td>
+                                <td class="character-desc">Выдающиеся показатели в ближнем бою и тактическом планировании. Рекомендуется для выполнения миссий высокой сложности в красных зонах.</td>
+                            </tr>
+                            <tr>
+                                <td class="tier-label">B</td>
+                                <td><span class="character-name">Полевой агент (2-й ранг)</span></td>
+                                <td class="character-desc">Стабильные показатели. Эффективны в командной работе и при зачистке территорий от угроз среднего уровня.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p class="copyright">&copy; 2020 The Tokyo Times. Все права защищены.</p>
+        </footer>
+    </div>
+
+    <script src="js/widgets.js"></script>
+</body>
+</html>
