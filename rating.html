@@ -4,26 +4,208 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Аналитика - The Tokyo Times</title>
-    
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.8em%22 font-size=%2290%22 font-family=%22Georgia, serif%22 font-weight=%22bold%22 font-style=%22italic%22 fill=%22black%22>T</text></svg>">
-    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,900&display=swap" rel="stylesheet">
-    
     <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* Убираем белые поля по бокам, расширяем контент до максимума */
+        .main-story.full-width {
+            max-width: 100% !important;
+            padding: 0 2%;
+        }
+
+        /* =========================================================
+           ОБЪЕДИНЕННЫЙ ДИЗАЙН: ГАЗЕТА + ТИР-ЛИСТ
+           ========================================================= */
+        .rating-table-wrapper {
+            display: flex;
+            flex-direction: column;
+            border-top: 4px double #121212;
+            border-bottom: 4px double #121212;
+            margin: 40px 0;
+            background: #f7f7f5;
+            width: 100%;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.1);
+        }
+
+        /* Шапка старой таблицы (Класс угрозы | Объект) */
+        .tier-list-header {
+            display: flex;
+            background-color: #e9e9e7;
+            border-bottom: 1px solid #121212;
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #121212;
+            font-weight: bold;
+        }
+        
+        .header-class {
+            width: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid #121212;
+            padding: 15px 0;
+            text-align: center;
+        }
+        
+        .header-object {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding-left: 20px;
+        }
+
+        .tier-row {
+            display: flex;
+            border-bottom: 1px solid #121212;
+            min-height: 110px;
+        }
+        .tier-row:last-child {
+            border-bottom: none;
+        }
+        
+        /* Буквы как с 3-й фотки (Пастельные фоны) */
+        .tier-label {
+            width: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 900;
+            border-right: 1px solid #121212;
+            flex-shrink: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        /* Цвета */
+        .tier-s { background-color: #e49b95; color: #121212; }
+        .tier-a { background-color: #e3cca1; color: #121212; }
+        .tier-b { background-color: #a3c49e; color: #121212; }
+        .tier-c { background-color: #9dbfc1; color: #121212; }
+        .tier-d { background-color: #c4aecd; color: #121212; }
+
+        /* Контейнер с фотографиями */
+        .tier-images {
+            display: flex;
+            flex-wrap: wrap;
+            flex: 1;
+            gap: 0;
+            align-content: flex-start;
+            background: #000;
+            padding: 0;
+        }
+
+        .tier-item {
+            width: 110px;
+            height: 110px;
+            cursor: crosshair;
+            position: relative;
+            overflow: hidden;
+            border-right: 1px solid #1a1a1a;
+            border-bottom: 1px solid #1a1a1a;
+            margin: 0;
+            background: #000;
+        }
+
+        .tier-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(120%) sepia(15%);
+            transition: all 0.2s ease;
+        }
+
+        .tier-item:hover img {
+            transform: scale(1.15);
+            filter: grayscale(0%) contrast(100%) sepia(0%);
+            z-index: 10;
+            position: relative;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.9);
+            border: 1px solid #c0392b;
+        }
+
+        /* =========================================================
+           АТМОСФЕРНОЕ ДОСЬЕ ПРИ НАВЕДЕНИИ
+           ========================================================= */
+        .dossier-popup {
+            position: fixed;
+            background-color: #f7f7f5;
+            border: 2px dashed #121212;
+            padding: 15px;
+            box-shadow: 6px 6px 0px rgba(0,0,0,0.4);
+            pointer-events: none;
+            z-index: 100000;
+            font-family: 'Courier New', Courier, monospace;
+            color: #121212;
+            display: none;
+            transform: rotate(-1.5deg);
+            width: 280px; 
+        }
+        
+        .dossier-popup::before {
+            content: 'СЕКРЕТНО';
+            position: absolute;
+            top: -12px;
+            right: -15px;
+            color: #c0392b;
+            border: 2px solid #c0392b;
+            padding: 2px 6px;
+            font-size: 13px;
+            font-weight: bold;
+            transform: rotate(12deg);
+            background: #f7f7f5;
+            letter-spacing: 1px;
+        }
+
+        .dossier-popup .target-id {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 900;
+            color: #121212;
+            margin-bottom: 8px;
+            border-bottom: 2px solid #121212;
+            padding-bottom: 4px;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .dossier-popup .target-name {
+            font-size: 15px;
+            font-weight: bold;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        /* Оптимизация под мобилки (5 фоток в ряд) */
+        @media (max-width: 900px) {
+            .tier-label { width: 80px; font-size: 36px; }
+            .header-class { width: 80px; font-size: 12px; }
+            .tier-item { width: 85px; height: 85px; }
+        }
+        @media (max-width: 600px) {
+            .tier-label { width: 50px; font-size: 28px; }
+            .header-class { width: 50px; font-size: 10px; }
+            .header-object { padding-left: 10px; font-size: 12px; }
+            .tier-item { width: calc(20% - 1px); height: auto; aspect-ratio: 1/1; } 
+            .dossier-popup { width: 220px; padding: 10px; font-size: 12px; }
+        }
+    </style>
 </head>
 <body>
     <div class="newspaper-container">
-        
         <header class="masthead">
             <div class="masthead-top">
                 <span class="date">Четверг, 18 июня 2020 г.</span>
-                
                 <div class="masthead-weather" id="headerWeather">
                     <span id="tokyo-temp">Токио: ... ☁️</span> &nbsp;|&nbsp; <span id="live-time">--:--</span>
                 </div>
-
                 <span class="edition">Токийский выпуск</span>
             </div>
             <h1 class="site-title">The Tokyo Times</h1>
@@ -32,6 +214,7 @@
                 <a href="index.html" class="nav-link">Главная</a>
                 <a href="news.html" class="nav-link">Новости</a>
                 <a href="rating.html" class="nav-link active">Аналитика</a>
+                <a href="#" id="editorialNavBtn" class="nav-link" style="color: #c0392b; font-weight: bold;">Редакция</a>
             </nav>
         </header>
 
@@ -45,50 +228,208 @@
         <main class="newspaper-grid">
             <section class="main-story full-width">
                 <h2 class="headline">Мета-отчет: Баланс сил в современных реалиях</h2>
-                <div class="author-line">Автор: Отдел аналитики <span class="hanko">印</span> &nbsp;|&nbsp; Секретный допуск</div>
+                <div class="author-line">Глава отдела аналитики: Матвей Покрывалов <span class="hanko">印</span> &nbsp;|&nbsp; Секретный допуск</div>
                 
                 <p class="article-text">
-                    Наш ежемесячный аналитический срез баланса. В текущей мете наблюдается смещение фокуса с грубой силы на сложные многоходовые комбинации. Мы проанализировали сотни отчетов о столкновениях. Рейтинг составляется на основе глубокого анализа боевого потенциала, запасов энергии и общего влияния на расстановку сил в регионе.
+                    Наш ежемесячный аналитический срез баланса. В текущей мете наблюдается смещение фокуса с грубой силы на сложные многоходовые комбинации. Мы проанализировали сотни отчетов о столкновениях. Рейтинг составляется на основе глубокого анализа боевого потенциала, запасов энергии и общего влияния на расстановку сил в регионе. <strong>Наведите курсор на портрет субъекта для идентификации.</strong>
                 </p>
 
-                <!-- Обертка таблицы (стили для нее обновлены в CSS) -->
                 <div class="rating-table-wrapper">
-                    <table class="rating-table">
-                        <thead>
-                            <tr>
-                                <th>Класс угрозы</th>
-                                <th>Объект / Субъект</th>
-                                <th>Аналитическое заключение</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr class="tier-s">
-                                <td class="tier-label">S</td>
-                                <td><span class="character-name">Аномалия "Особого уровня"</span></td>
-                                <td class="character-desc">Способность в одиночку дестабилизировать геополитическую обстановку страны. Контакт без предварительной подготовки категорически запрещен.</td>
-                            </tr>
-                            <tr>
-                                <td class="tier-label">A</td>
-                                <td><span class="character-name">Опытный оперативник (1-й ранг)</span></td>
-                                <td class="character-desc">Выдающиеся показатели в ближнем бою и тактическом планировании. Рекомендуется для выполнения миссий высокой сложности в красных зонах.</td>
-                            </tr>
-                            <tr>
-                                <td class="tier-label">B</td>
-                                <td><span class="character-name">Полевой агент (2-й ранг)</span></td>
-                                <td class="character-desc">Стабильные показатели. Эффективны в командной работе и при зачистке территорий от угроз среднего уровня.</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <!-- ШАПКА ГАЗЕТНОЙ ТАБЛИЦЫ -->
+                    <div class="tier-list-header">
+                        <div class="header-class">КЛАСС УГРОЗЫ</div>
+                        <div class="header-object">ОБЪЕКТ / СУБЪЕКТ</div>
+                    </div>
+                    
+                    <div class="tier-list">
+                        <!-- TIER S (9) -->
+                        <div class="tier-row">
+                            <div class="tier-label tier-s">S</div>
+                            <div class="tier-images">
+                                <div class="tier-item"><img src="images/List/kaory.jpg" alt="1"></div>
+                                <div class="tier-item"><img src="images/List/kimiko.jpg" alt="2"></div>
+                                <div class="tier-item"><img src="images/List/Akira.jpg" alt="3"></div>
+                                <div class="tier-item"><img src="images/List/ken.jpg" alt="4"></div>
+                                <div class="tier-item"><img src="images/List/serg.jpg" alt="5"></div>
+                                <div class="tier-item"><img src="images/List/rydo.jpg" alt="6"></div>
+                                <div class="tier-item"><img src="images/List/Izma.jpg" alt="7"></div>
+                                <div class="tier-item"><img src="images/List/noray.jpg" alt="8"></div>
+                                <div class="tier-item"><img src="images/List/niko.jpg" alt="9"></div>
+                            </div>
+                        </div>
+
+                        <!-- TIER A (8) -->
+                        <div class="tier-row">
+                            <div class="tier-label tier-a">A</div>
+                            <div class="tier-images">
+                                <div class="tier-item"><img src="images/List/razy.jpg" alt="10"></div>
+                                <div class="tier-item"><img src="images/List/netsu.jpg" alt="11"></div>
+                                <div class="tier-item"><img src="images/List/shin.jpg" alt="12"></div>
+                                <div class="tier-item"><img src="images/List/Akio.jpg" alt="13"></div>
+                                <div class="tier-item"><img src="images/List/kshir.jpg" alt="14"></div>
+                                <div class="tier-item"><img src="images/List/nory.jpg" alt="15"></div>
+                                <div class="tier-item"><img src="images/List/neo.jpg" alt="16"></div>
+                                <div class="tier-item"><img src="images/List/kubi.jpg" alt="17"></div>
+                            </div>
+                        </div>
+
+                        <!-- TIER B (11) -->
+                        <div class="tier-row">
+                            <div class="tier-label tier-b">B</div>
+                            <div class="tier-images">
+                                <div class="tier-item"><img src="images/List/emok.jpg" alt="18"></div>
+                                <div class="tier-item"><img src="images/List/sag.jpg" alt="19"></div>
+                                <div class="tier-item"><img src="images/List/arima.jpg" alt="20"></div>
+                                <div class="tier-item"><img src="images/List/ninge.jpg" alt="21"></div>
+                                <div class="tier-item"><img src="images/List/ioy.jpg" alt="22"></div>
+                                <div class="tier-item"><img src="images/List/nigg.jpg" alt="23"></div>
+                                <div class="tier-item"><img src="images/List/illy.jpg" alt="24"></div>
+                                <div class="tier-item"><img src="images/List/rodr.jpg" alt="25"></div>
+                                <div class="tier-item"><img src="images/List/akar.jpg" alt="26"></div>
+                                <div class="tier-item"><img src="images/List/takeda.jpg" alt="27"></div>
+                                <div class="tier-item"><img src="images/List/neto.jpg" alt="28"></div>
+                            </div>
+                        </div>
+
+                        <!-- TIER C (11) -->
+                        <div class="tier-row">
+                            <div class="tier-label tier-c">C</div>
+                            <div class="tier-images">
+                                <div class="tier-item"><img src="images/List/spak.jpg" alt="29"></div>
+                                <div class="tier-item"><img src="images/List/robin.jpg" alt="30"></div>
+                                <div class="tier-item"><img src="images/List/Elay.jpg" alt="31"></div>
+                                <div class="tier-item"><img src="images/List/tamura.jpg" alt="32"></div>
+                                <div class="tier-item"><img src="images/List/naok.jpg" alt="33"></div>
+                                <div class="tier-item"><img src="images/List/iory.jpg" alt="34"></div>
+                                <div class="tier-item"><img src="images/List/sik.jpg" alt="35"></div>
+                                <div class="tier-item"><img src="images/List/miuk.jpg" alt="36"></div>
+                                <div class="tier-item"><img src="images/List/lenn.jpg" alt="37"></div>
+                                <div class="tier-item"><img src="images/List/den.jpg" alt="38"></div>
+                                <div class="tier-item"><img src="images/List/min.jpg" alt="39"></div>
+                            </div>
+                        </div>
+
+                        <!-- TIER D (21 слот) -->
+                        <div class="tier-row">
+                            <div class="tier-label tier-d">D</div>
+                            <div class="tier-images">
+                                <div class="tier-item"><img src="images/List/tentog.jpg" alt="40"></div>
+                                <div class="tier-item"><img src="images/List/ischig.jpg" alt="41"></div>
+                                <div class="tier-item"><img src="images/List/shiro.jpg" alt="42"></div>
+                                <div class="tier-item"><img src="images/List/taro.jpg" alt="43"></div>
+                                <div class="tier-item"><img src="images/List/kytero.jpg" alt="44"></div>
+                                <div class="tier-item"><img src="images/List/yolter.jpg" alt="45"></div>
+                                <div class="tier-item"><img src="images/List/Akam.jpg" alt="46"></div>
+                                <div class="tier-item"><img src="images/List/anj.jpg" alt="47"></div>
+                                <div class="tier-item"><img src="images/List/iori.jpg" alt="48"></div>
+                                <div class="tier-item"><img src="images/List/hairo.jpg" alt="49"></div>
+                                <div class="tier-item"><img src="images/List/viva.jpg" alt="50"></div>
+                                <div class="tier-item"><img src="images/List/hary.jpg" alt="51"></div>
+                                <div class="tier-item"><img src="images/List/koko.jpg" alt="52"></div>
+                                <div class="tier-item"><img src="images/List/ry.jpg" alt="53"></div>
+                                <div class="tier-item"><img src="images/List/odri.jpg" alt="54"></div>
+                                <div class="tier-item"><img src="images/List/ded.jpg" alt="55"></div>
+                                <div class="tier-item"><img src="images/List/photo_2026-08-28_03-57-25.jpg" alt="56"></div>
+                                <div class="tier-item"><img src="images/List/1.jpg" alt="57"></div>
+                                <div class="tier-item"><img src="images/List/2.jpg" alt="58"></div>
+                                <div class="tier-item"><img src="images/List/3.jpg" alt="59"></div>
+                                <div class="tier-item"><img src="images/List/4.jpg" alt="60"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                
             </section>
         </main>
-
+        
         <footer class="site-footer">
             <p class="copyright">&copy; 2020 The Tokyo Times. Все права защищены.</p>
         </footer>
     </div>
 
+    <!-- ВСПЛЫВАЮЩЕЕ ДОСЬЕ -->
+    <div id="dossier-popup" class="dossier-popup">
+        <div class="target-id" id="dossier-id">СУБЪЕКТ #1</div>
+        <div class="target-name" id="dossier-name">Идентификация...</div>
+    </div>
+
+    <!-- Скрипты -->
     <script src="js/widgets.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // База данных субъектов
+            const characterData = {
+                1: "Каору Мацуда / Тайфун",
+                2: "Кимико Окамото / Муссон",
+                3: "Акира #### / Красная пантера",
+                4: "Кенширо Хирокава / Скала-кен",
+                5: "Сергей Драгунов / Охотник",
+                6: "Токиоми Рюдо / Лансер",
+                7: "Измаил Зенин",
+                8: "Норай Игараси / Красный Дьявол",
+                9: "Этьен Нарсис / Нику",
+                10: "Райзу Зенин / Тёмный Принц",
+                11: "Нэцу Судзуки / Зэцу",
+                12: "Шинирима Цукуроми / Глава Аод",
+                13: "Акио / Проклятие Акихабары",
+                14: "Кичиро Рейми / Молния Маквин",
+                15: "Наору / Бессмертное чудовище",
+                16: "Нэо Като / Бармен",
+                17: "Кюби Нико / Лис",
+                18: "Эномоку Зенин / Псих",
+                19: "Сагири'н Омада / Чешир",
+                20: "Арима кихэ / Дикий кот",
+                21: "Акаи Нинге / Кiшка",
+                22: "Ёшимура Цукумо / Оригами",
+                23: "Кофи Зеббро / Кровавый Барон",
+                24: "Иллуги Гленерван / СИЛЬНЕЙШИЙ",
+                25: "Сэмюэль Родригес / Реактивный Сэм",
+                26: "Акару Хаметсу / Апокалипсис",
+                27: "Такеда Таймо / Первый клинок Красного Сапфира",
+                28: "Нейто Урами / Гурман",
+                29: "Спайк Шпигель / Паучок",
+                30: "Робин Ван Дер Брук / Шулер",
+                31: "Элайя Цунео / Айия",
+                32: "Тамура Маэда / Рокудэнаси",
+                33: "Наоки Камо / Кама Пуля",
+                34: "Иори Годжо / Джо",
+                35: "Сикура Годжо / Избранная небесами",
+                36: "Миюки Савваширо / Бомбочка",
+                37: "Ленни Гилкрист / Голос Токио",
+                38: "Денис Мартинез / Рок-звезда",
+                39: "Мин Миён / Чумной Доктор"
+            };
+
+            const dossierPopup = document.getElementById('dossier-popup');
+            const dossierId = document.getElementById('dossier-id');
+            const dossierName = document.getElementById('dossier-name');
+            
+            document.querySelectorAll('.tier-item img').forEach((img, index) => {
+                img.addEventListener('mousemove', (e) => {
+                    dossierPopup.style.display = 'block';
+                    dossierPopup.style.left = (e.clientX + 20) + 'px';
+                    dossierPopup.style.top = (e.clientY + 20) + 'px';
+                    
+                    const id = index + 1;
+                    let charInfo = characterData[id] || "ДАННЫЕ ЗАСЕКРЕЧЕНЫ";
+                    
+                    // Если есть псевдоним - ставим его в заголовок вместо "СУБЪЕКТ #X"
+                    if (charInfo.includes(' / ')) {
+                        let parts = charInfo.split(' / ');
+                        dossierId.textContent = parts[1].toUpperCase(); // Псевдоним жирным сверху
+                        dossierName.textContent = parts[0]; // Настоящее имя снизу
+                    } else {
+                        // Если псевдонима нет - оставляем "СУБЪЕКТ #X"
+                        dossierId.textContent = `СУБЪЕКТ #${id}`;
+                        dossierName.textContent = charInfo;
+                    }
+                });
+                
+                img.addEventListener('mouseleave', () => {
+                    dossierPopup.style.display = 'none';
+                });
+            });
+        });
+    </script>
 </body>
 </html>
